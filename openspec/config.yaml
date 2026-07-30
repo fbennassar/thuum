@@ -1,0 +1,57 @@
+# openspec/config.yaml
+schema: spec-driven
+
+context: |
+  Tech stack: Bash 5.2.21, jq 1.7, fzf 0.44.1 (terminal-based game launcher)
+  Architecture: 29-line MVP in a single bash script (thuum.sh). No modules, no tests.
+  Testing: No shell testing framework installed. No tests exist. Strict TDD disabled.
+  Style: Bash scripting best practices — quoting, [[ ]] tests, exit codes.
+  Goal: Evolve into a proper open-source tool with tests, modules, and CI.
+
+testing:
+  strict_tdd: false
+  test_runner:
+    framework: none
+    command: ""
+  layers:
+    unit: false
+    integration: false
+    e2e: false
+  coverage:
+    available: false
+    command: ""
+  quality:
+    linter:
+      available: false
+      tool: ""
+      command: ""
+    formatter:
+      available: false
+      tool: ""
+      command: ""
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Assess testability impact
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Document architecture decisions with rationale
+    - Consider bash-specific constraints (no native modules, no types)
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    guidelines:
+      - Follow existing code patterns — bash, jq, fzf
+      - Add tests alongside implementation when test framework is introduced
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: "shellcheck thuum.sh || true"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas
